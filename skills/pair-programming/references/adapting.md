@@ -20,7 +20,9 @@ the first step: `Go: basics, Java: intermediate. I'll explain Go's terms against
 3. May I save your levels in `~/.pair-programming/`, so I don't ask again?
 
 Never ask about something they have said. With several topics, ask only about the unknown
-one. "Just start" is an answer: take the last row, and don't ask again.
+one. "Just start" is an answer: take the last row, and don't ask again. The first step then
+follows that row: the three parts of the intermediate start, and the first term of the
+language it needs, explained as below.
 
 | They are | Form | Explanations | Value |
 |---|---|---|---|
@@ -53,7 +55,7 @@ the topic, never label the person. The parent topic keeps its level.
 A new step starts at 0. One fault in the code is not enough to judge: ask what they expect
 it to do.
 
-**At 2,** the same turn takes a smaller step and contains this line, without asking first.
+**At 2,** at every level, the same turn takes a smaller step and contains this line, without asking first.
 It isn't a question and needs no OK:
 
 `I'll take smaller steps on <sub-topic> and explain more. Say "bigger steps" to go back.`

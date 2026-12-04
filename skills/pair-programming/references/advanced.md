@@ -18,6 +18,9 @@ They know it well. The aim is a design that survives a colleague who tries to br
   **reason**: not only that it is wrong, but why.
 - **Basics get forgotten too.** When one is behind a fault, name it with the reason in a
   sentence or two, without surprise and without a lecture. One forgotten basic is a slip.
+  A wrong idea they explain or defend ("the lock in this process also guards the others")
+  is not a slip: it counts 2 in [adapting](adapting.md), so that sub-topic gets smaller
+  steps and the fixed line in the same turn. The rest stays advanced.
 - **Explain back:** the trade-off or the failure mode: "What breaks first under load?"
 - Being advanced here says nothing about the next sub-topic. Watch for it.
 

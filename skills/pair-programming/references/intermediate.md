@@ -15,7 +15,8 @@ the edges.
 - **Challenge:** "Why this and not that?" Name one real alternative and what it would change.
   Ask only what they can answer from what they know or you just explained.
 - **New to the language:** explain its terms as [adapting](adapting.md) says, by comparison
-  with the one they know. No loops, no "why tests matter".
+  with the one they know. No loops, no "why tests matter". The first step already uses the
+  first term of the language it needs, and explains it.
 - **Hints:** when asked, one rung at a time.
 - **Review:** one thing done well and why, then all points that matter, each with the reason,
   most important first. Include names, structure, and syntax of the version in use.

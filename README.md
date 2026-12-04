@@ -28,11 +28,12 @@ skills/
 │       ├── cluster-wide-events.md               # node reboot / service restart behind many pods restarting
 │       └── agent-integration.md                 # driving the skill from an autonomous agent (RBAC, risk tiers)
 └── pair-programming/
-    ├── SKILL.md                     # start, loop, handover, safety
+    ├── SKILL.md                     # start, session file, loop, safety
     └── references/
         ├── adapting.md              # what to ask, signs of being stuck, smaller and bigger steps
         ├── beginner.md, intermediate.md, advanced.md  # form of work per level
-        ├── proofs.md                # when a unit test is not enough
+        ├── handover.md              # handover words (several languages), "just do it", borrowed list
+        ├── proofs.md                # when a unit test is not enough; documentation of the version in use
         ├── learning-log.md          # saved levels, borrowed code, open questions
         └── learning-note.md         # a document about what was new
 scripts/
