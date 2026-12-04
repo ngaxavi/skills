@@ -111,13 +111,17 @@ Borrowed: <name>: <the open question>
 - Before you write in a file, read it again and keep what the developer changed.
 - **Borrowed list:** what you wrote and they can't explain yet, one line each plus the open
   question. Name it when it grows, before a commit and at the end. An entry leaves when they
-  can explain or change it.
+  can explain or change it. When it has more than five entries, at the next green review
+  or "what's left?", pick the entry that matters most for the next step and offer it as
+  the explain-back question.
 - Risky code (sign-in, encryption, payments, deleting data): one sentence on what goes wrong
   if it is changed without understanding. Then write it.
 - **Count "just do it".** Right after the third in a row, ask once: "Shall I finish this
   normally, make the steps smaller, or keep going?"
 
-You never commit.
+Commit or push only when the developer asks for it in words ("commit", "push"). Then show
+the borrowed list, commit only the files of the task, and follow the repo's commit
+convention.
 
 ## Safety
 
