@@ -3,9 +3,65 @@
 [![build](https://github.com/ngaxavi/skills/actions/workflows/build.yml/badge.svg)](https://github.com/ngaxavi/skills/actions/workflows/build.yml)
 [![license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-Domain-specific [Agent Skills](https://agentskills.io/specification) packaged as a
-Maven artifact, for use with JVM AI agents (Spring AI, LangChain4j) and file-based
-code assistants (Claude Code, Cursor, Codex) via [SkillsJars](https://www.skillsjars.com/).
+[Agent Skills](https://agentskills.io/specification) for code assistants such as Claude Code,
+Codex and Cursor. Each skill is a folder of plain Markdown, so there is nothing to build.
+
+## Install
+
+Pick one of the three ways. Installing the same skill twice makes it show up twice.
+
+### Any assistant
+
+Needs Node.js 22.20 or later. The [`skills`](https://github.com/vercel-labs/skills) CLI asks
+which skills you want and which assistants should get them:
+
+```bash
+npx skills add ngaxavi/skills
+```
+
+It installs into the current project. Add `-g` to install for all your projects, or name the
+skill and the assistant to skip the questions:
+
+```bash
+npx skills add ngaxavi/skills --skill pair-programming --agent claude-code -g -y
+```
+
+Use `--agent codex` or `--agent cursor` for the others. Later, `npx skills update` fetches new
+versions and `npx skills remove` uninstalls. The CLI sends anonymous usage data; set
+`DISABLE_TELEMETRY=1` to turn that off.
+
+### Claude Code plugin
+
+Run these inside Claude Code and install only the skills you want:
+
+```text
+/plugin marketplace add ngaxavi/skills
+/plugin install pair-programming@ngaxavi
+/plugin install kubernetes-troubleshooting@ngaxavi
+```
+
+To get new versions, run `/plugin marketplace update ngaxavi`, then update the plugin in `/plugin`.
+
+### By hand
+
+Copy a skill folder to where your assistant looks for skills:
+
+```bash
+git clone https://github.com/ngaxavi/skills.git
+mkdir -p ~/.claude/skills
+cp -R skills/skills/pair-programming ~/.claude/skills/
+```
+
+| Assistant | All projects | One project |
+|---|---|---|
+| Claude Code | `~/.claude/skills/` | `.claude/skills/` |
+| Codex, Cursor | `~/.agents/skills/` | `.agents/skills/` |
+
+### Use a skill
+
+Describe the task ("pair with me on this", "why is this pod stuck in Pending?") and the
+assistant picks the skill, or call it by name. In Claude Code that is `/pair-programming`, or
+`/pair-programming:pair-programming` if you installed the plugin.
 
 ## Skills
 
@@ -17,6 +73,7 @@ code assistants (Claude Code, Cursor, Codex) via [SkillsJars](https://www.skills
 ## Layout
 
 ```
+.claude-plugin/marketplace.json     # makes the repo a Claude Code plugin marketplace
 skills/
 ├── kubernetes-troubleshooting/
 │   ├── SKILL.md                     # trigger + triage decision layer (<= 500 lines)
@@ -38,71 +95,27 @@ skills/
         └── learning-note.md         # a document about what was new
 scripts/
 ├── link-skills.sh                  # symlink skills into .claude/skills for live local editing
-└── check-skill-size.sh             # enforce the SKILL.md line budget (run by `mvn verify`)
+└── check-skill-size.sh             # enforce the SKILL.md line budget (run in CI)
 ```
 
-Each skill is packaged into `META-INF/skills/<org>/<repo>/<skill>/` inside the JAR.
-
-`SKILL.md` is the triage **decision layer** and stays lean — its whole body loads
+`SKILL.md` stays lean — its whole body loads
 into the model's context on every trigger, so depth lives in `references/` (loaded on
-demand). `mvn verify` fails the build if any `SKILL.md` exceeds 500 lines; raising
+demand). CI fails if any `SKILL.md` exceeds 500 lines; raising
 the budget is a deliberate edit to `scripts/check-skill-size.sh`.
 
-## Build
+## Work on the skills
 
 ```bash
-mvn verify                     # package + enforce the SKILL.md line budget
-jar tf target/*.jar | grep SKILL.md
+./scripts/link-skills.sh         # link the skills into ./.claude/skills, edits apply live
+./scripts/check-skill-size.sh    # check the line budget
 ```
 
-## Use it locally (before publishing)
-
-```bash
-mvn install
-```
-
-Then depend on it from another project at `1.0.0-SNAPSHOT`.
-
-### Spring AI / custom JVM agent (classpath, no extraction)
-
-```xml
-<dependency>
-  <groupId>org.springaicommunity</groupId>
-  <artifactId>spring-ai-agent-utils</artifactId>
-  <version>0.5.0</version>
-</dependency>
-<dependency>
-  <groupId>com.ngaxavi.skills</groupId>
-  <artifactId>ngaxavi-skills</artifactId>
-  <version>1.0.0-SNAPSHOT</version>
-</dependency>
-```
-
-```properties
-agent.skills.paths=classpath:/META-INF/skills
-```
-
-### File-based assistant (extraction)
-
-Add the dependency under the SkillsJars plugin, then:
-
-```bash
-./mvnw skillsjars:extract -Ddir=.claude/skills
-```
-
-Put that command in your `AGENTS.md` so the agent runs it before working, and add
-the extraction directory to `.gitignore` — it is build output.
-
-## Publishing
-
-`allowed-tools` in each `SKILL.md` frontmatter must match the corresponding
-`skillsjars.skill.<name>.allowed-tools` property in `pom.xml`; the build fails on
-mismatch. Once building cleanly, push to a public GitHub repo and submit via the
-form on skillsjars.com.
+`./scripts/link-skills.sh --unlink` removes the links. A new skill needs a folder in `skills/`
+with a `SKILL.md`, and an entry in `.claude-plugin/marketplace.json`.
 
 ## A note on trust
 
-A skill is executable instruction delivered through a dependency resolver. Read any
+A skill is executable instruction that you install from someone else. Read any
 third-party skill before trusting it, and treat these the same way — the source is
 here, in plain Markdown, on purpose.
 

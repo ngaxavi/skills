@@ -2,7 +2,7 @@
 
 target
 
-# local skill links created by scripts/link-skills.sh (point into target/)
+# local skill links created by scripts/link-skills.sh
 .claude/
 
 # scenario tests and their runner stay local

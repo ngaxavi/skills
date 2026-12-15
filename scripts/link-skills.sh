@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 #
-# Symlink every skill in this repository into ~/.claude/skills so Claude Code
-# reads them straight from source. Edits to SKILL.md then take effect live,
-# without a build.
+# Symlink every skill in this repository into ./.claude/skills so Claude Code
+# reads them straight from source. Edits to SKILL.md then take effect live.
+# Set CLAUDE_SKILLS_DIR to link into another directory, e.g. ~/.claude/skills.
 #
 #   ./scripts/link-skills.sh            link all skills
 #   ./scripts/link-skills.sh --unlink   remove the links again
@@ -23,7 +23,6 @@ if [[ ! -d "$TARGET_DIR" ]]; then
 fi
 
 count=0
-# Each module contributes skills/<skill-name>/SKILL.md
 while IFS= read -r skill_md; do
     skill_dir="$(dirname "$skill_md")"
     skill_name="$(basename "$skill_dir")"
@@ -46,8 +45,7 @@ while IFS= read -r skill_md; do
     ln -sfn "$skill_dir" "$link"
     echo "linked    $skill_name -> $skill_dir"
     count=$((count + 1))
-done < <(find "$REPO_ROOT" -path "$REPO_ROOT/_template" -prune -o \
-             -path '*/skills/*/SKILL.md' -print | sort)
+done < <(find "$REPO_ROOT/skills" -mindepth 2 -maxdepth 2 -name SKILL.md | sort)
 
 if [[ $count -eq 0 ]]; then
     echo "No skills found." >&2
