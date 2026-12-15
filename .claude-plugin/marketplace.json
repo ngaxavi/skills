@@ -1,0 +1,21 @@
+{
+  "name": "ngaxavi",
+  "description": "Agent skills for developers and SREs",
+  "owner": {
+    "name": "Xavier Ngansop"
+  },
+  "plugins": [
+    {
+      "name": "kubernetes-troubleshooting",
+      "source": "./skills/kubernetes-troubleshooting",
+      "description": "Systematic triage of Kubernetes workloads with kubectl",
+      "skills": ["./"]
+    },
+    {
+      "name": "pair-programming",
+      "source": "./skills/pair-programming",
+      "description": "Pair programming where you write the code and understand what you build",
+      "skills": ["./"]
+    }
+  ]
+}
